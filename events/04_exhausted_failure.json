@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-1004",
+  "source": "mock-webhook",
+  "received_at": "2026-12-12T09:15:00Z",
+  "payload": {
+    "title": "Quarterly All-Hands Meeting Rescheduled",
+    "audience": "All Staff",
+    "status": "approved",
+    "approved_by": "Meera Iyer",
+    "notes": [
+      "the all-hands moves from Thursday to Friday at 3 PM",
+      "the meeting link stays the same"
+    ],
+    "effective_date": "2026-12-18"
+  },
+  "simulate": { "publisher_failures": 5 }
+}

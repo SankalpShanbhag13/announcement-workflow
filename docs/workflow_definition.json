@@ -1,0 +1,37 @@
+{
+  "name": "Announcement Draft Workflow",
+  "assessment": "AUTO-037",
+  "implementation": "Python 3 (standard library only)",
+  "note": "Declarative export of the node graph implemented in announcement_workflow/workflow.py.",
+  "trigger": {
+    "type": "file | mock-webhook | manual",
+    "entrypoints": ["python -m announcement_workflow run <file>", "POST http://127.0.0.1:8080/webhook"]
+  },
+  "nodes": [
+    {"id": "trigger",   "module": "workflow.run",        "does": "receive event, log it (redacted)"},
+    {"id": "validate",  "module": "schema.py",           "does": "schema + business rules + secret scan",
+     "on_fail": "REJECTED_INVALID (all errors reported, nothing stored, nothing sent)"},
+    {"id": "dedupe",    "module": "state.py",            "does": "idempotency on event_id + content hash",
+     "on_duplicate": "DUPLICATE_IGNORED", "on_conflict": "CONFLICT_REJECTED"},
+    {"id": "transform", "module": "transform.py",        "does": "approved notes -> subject, markdown body, text body"},
+    {"id": "approval",  "module": "approval.py",         "does": "human gate before any external action",
+     "outcomes": ["approved -> publish", "rejected -> DECLINED_BY_HUMAN", "no decision -> PENDING_APPROVAL"]},
+    {"id": "publish",   "module": "connectors.py",       "does": "mock connector (local outbox file) with bounded retries",
+     "retry": {"max_attempts": 3, "backoff": "0.5s, 1s, 2s (capped at 4s)", "retry_on": "transient only"},
+     "on_exhausted": "FAILED_DEAD_LETTERED (draft saved in dead_letter/, replayable)"},
+    {"id": "result",    "module": "logger.py",           "does": "final status line in logs/workflow.jsonl"}
+  ],
+  "edges": [
+    ["trigger", "validate"],
+    ["validate", "dedupe"],
+    ["validate", "result"],
+    ["dedupe", "transform"],
+    ["dedupe", "result"],
+    ["transform", "approval"],
+    ["approval", "publish"],
+    ["approval", "result"],
+    ["publish", "result"]
+  ],
+  "statuses": ["PUBLISHED", "REJECTED_INVALID", "DUPLICATE_IGNORED", "CONFLICT_REJECTED",
+               "PENDING_APPROVAL", "DECLINED_BY_HUMAN", "FAILED_DEAD_LETTERED", "NOT_PENDING"]
+}

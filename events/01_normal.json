@@ -1,0 +1,18 @@
+{
+  "event_id": "evt-1001",
+  "source": "mock-webhook",
+  "received_at": "2026-12-12T09:00:00Z",
+  "payload": {
+    "title": "Office closed for Annual Maintenance",
+    "audience": "All Staff",
+    "status": "approved",
+    "approved_by": "Priya Nair",
+    "notes": [
+      "the building will be closed on 20 December for electrical maintenance",
+      "all staff should work remotely that day",
+      "badge access resumes at 8 AM on 21 December"
+    ],
+    "effective_date": "2026-12-20",
+    "contact": "facilities@example.test"
+  }
+}

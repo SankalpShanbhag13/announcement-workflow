@@ -1,0 +1,13 @@
+{
+  "event_id": "evt-1002",
+  "source": "mock-webhook",
+  "received_at": "2026-12-12T09:05:00Z",
+  "payload": {
+    "title": "Hi",
+    "audience": "Everyone",
+    "status": "draft",
+    "notes": [],
+    "effective_date": "31-12-2026",
+    "contact": "not-an-email"
+  }
+}

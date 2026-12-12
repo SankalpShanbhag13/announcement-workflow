@@ -1,0 +1,18 @@
+{
+  "event_id": "evt-1003",
+  "source": "mock-webhook",
+  "received_at": "2026-12-12T09:10:00Z",
+  "payload": {
+    "title": "New Expense Policy Starts in January",
+    "audience": "Operations",
+    "status": "approved",
+    "approved_by": "Arjun Rao",
+    "notes": [
+      "expense reports are now due within 10 days of purchase",
+      "receipts are required for every claim above 500 rupees"
+    ],
+    "effective_date": "2027-01-05",
+    "contact": "finance@example.test"
+  },
+  "simulate": { "publisher_failures": 2 }
+}
